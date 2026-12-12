@@ -23,6 +23,38 @@ const serverSettingsSchema = new mongoose.Schema(
   },
   { _id: false }
 );
+const weighingScaleSettingsSchema = new mongoose.Schema(
+  {
+    baudRate: { type: Number, min: 1 },
+    dataBits: { type: Number, enum: [7, 8] },
+    parityBit: { type: String, enum: ["none", "even", "odd"] },
+    stopBit: { type: Number, enum: [1, 1.5, 2] },
+    autoTare: { type: Boolean },
+    tareCommand: { type: String },
+    accuracy: { type: Number, enum: [10, 100] },
+    selectedScale: { type: String },
+    autoConnect: { type: Boolean },
+  },
+  { _id: false }
+);
+const analyzerSettingsSchema = new mongoose.Schema(
+  {
+    baudRate: { type: Number, min: 1 },
+    dataBits: { type: Number, enum: [7, 8] },
+    parityBit: { type: String, enum: ["none", "even", "odd"] },
+    stopBit: { type: Number, enum: [1, 1.5, 2] },
+    selectedAnalyzer: { type: String },
+    autoConnect: { type: Boolean },
+  },
+  { _id: false }
+);
+const bluetoothPrinterSettingsSchema = new mongoose.Schema(
+  {
+    autoConnect: { type: Boolean },
+    selectedPrinter: { type: String },
+  },
+  { _id: false }
+);
 const DeviceSchema = new mongoose.Schema(
   {
     deviceid: {
@@ -88,6 +120,18 @@ const DeviceSchema = new mongoose.Schema(
       clrCowEffectiveDate: { type: String, default: "" },
     },
     serverSettings: { type: serverSettingsSchema, default: {} },
+    weighingScaleSettings: {
+      type: weighingScaleSettingsSchema,
+      default: () => ({}),
+    },
+    analyzerSettings: {
+      type: analyzerSettingsSchema,
+      default: () => ({}),
+    },
+    bluetoothPrinterSettings: {
+      type: bluetoothPrinterSettingsSchema,
+      default: () => ({}),
+    },
     fatCowTable: [
       {
         FAT: { type: Number, required: true },
