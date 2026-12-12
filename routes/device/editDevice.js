@@ -13,6 +13,9 @@ router.put("/:deviceid", async (req, res) => {
     rateChartIds,
     effectiveDates,
     serverSettings,
+    weighingScaleSettings,
+    analyzerSettings,
+    bluetoothPrinterSettings,
     email,
     password,
     oldPassword,
@@ -61,6 +64,13 @@ router.put("/:deviceid", async (req, res) => {
     if (rateChartIds) device.rateChartIds = rateChartIds;
     if (effectiveDates) device.effectiveDates = effectiveDates;
     if (serverSettings) device.serverSettings = serverSettings;
+    if (weighingScaleSettings) {
+      device.weighingScaleSettings = weighingScaleSettings;
+    }
+    if (analyzerSettings) device.analyzerSettings = analyzerSettings;
+    if (bluetoothPrinterSettings) {
+      device.bluetoothPrinterSettings = bluetoothPrinterSettings;
+    }
 
     await device.save();
 
@@ -74,6 +84,9 @@ router.put("/:deviceid", async (req, res) => {
         rateChartIds: device.rateChartIds,
         effectiveDates: device.effectiveDates,
         serverSettings: device.serverSettings,
+        weighingScaleSettings: device.weighingScaleSettings,
+        analyzerSettings: device.analyzerSettings,
+        bluetoothPrinterSettings: device.bluetoothPrinterSettings,
       },
     });
   } catch (err) {
