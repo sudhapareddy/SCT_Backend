@@ -7,7 +7,16 @@ const router = express.Router();
 // POST /api/device/add
 router.post("/", async (req, res) => {
   try {
-    let { deviceid, dairyCode, status, email, password } = req.body;
+    let {
+      deviceid,
+      dairyCode,
+      status,
+      email,
+      password,
+      weighingScaleSettings,
+      analyzerSettings,
+      bluetoothPrinterSettings,
+    } = req.body;
 
     // Trim and sanitize input
     deviceid = deviceid?.trim();
@@ -40,12 +49,59 @@ router.post("/", async (req, res) => {
     // Hash the password
     const hashedPassword = await bcrypt.hash(password, 10);
 
+    const isPlainObject = (val) =>
+      val && typeof val === "object" && !Array.isArray(val);
+
     const newDevice = new Device({
       deviceid,
       dairyCode,
       status: status || "active",
       email,
       password: hashedPassword,
+      ...(isPlainObject(weighingScaleSettings) && {
+        weighingScaleSettings: {
+          baudRate: weighingScaleSettings.baudRate,
+          dataBits: weighingScaleSettings.dataBits,
+          parityBit: weighingScaleSettings.parityBit,
+          stopBit: weighingScaleSettings.stopBit,
+          autoTare: weighingScaleSettings.autoTare,
+          tareCommand: weighingScaleSettings.tareCommand,
+          accuracy: weighingScaleSettings.accuracy,
+          selectedScale: weighingScaleSettings.selectedScale,
+          autoConnect: weighingScaleSettings.autoConnect,
+          comPort: weighingScaleSettings.comPort,
+          portIndex: weighingScaleSettings.portIndex,
+          bluetoothServiceClassId:
+            weighingScaleSettings.bluetoothServiceClassId,
+          vendorId: weighingScaleSettings.vendorId,
+          productId: weighingScaleSettings.productId,
+          portLabel: weighingScaleSettings.portLabel,
+        },
+      }),
+      ...(isPlainObject(analyzerSettings) && {
+        analyzerSettings: {
+          baudRate: analyzerSettings.baudRate,
+          dataBits: analyzerSettings.dataBits,
+          parityBit: analyzerSettings.parityBit,
+          stopBit: analyzerSettings.stopBit,
+          selectedAnalyzer: analyzerSettings.selectedAnalyzer,
+          autoConnect: analyzerSettings.autoConnect,
+          comPort: analyzerSettings.comPort,
+          portIndex: analyzerSettings.portIndex,
+          bluetoothServiceClassId: analyzerSettings.bluetoothServiceClassId,
+          vendorId: analyzerSettings.vendorId,
+          productId: analyzerSettings.productId,
+          portLabel: analyzerSettings.portLabel,
+        },
+      }),
+      ...(isPlainObject(bluetoothPrinterSettings) && {
+        bluetoothPrinterSettings: {
+          autoConnect: bluetoothPrinterSettings.autoConnect,
+          selectedPrinter: bluetoothPrinterSettings.selectedPrinter,
+          printerDeviceId: bluetoothPrinterSettings.printerDeviceId,
+          serviceUuid: bluetoothPrinterSettings.serviceUuid,
+        },
+      }),
     });
 
     await newDevice.save();
@@ -58,6 +114,9 @@ router.post("/", async (req, res) => {
         dairyCode: newDevice.dairyCode,
         status: newDevice.status,
         email: newDevice.email,
+        weighingScaleSettings: newDevice.weighingScaleSettings,
+        analyzerSettings: newDevice.analyzerSettings,
+        bluetoothPrinterSettings: newDevice.bluetoothPrinterSettings,
       },
     });
   } catch (err) {

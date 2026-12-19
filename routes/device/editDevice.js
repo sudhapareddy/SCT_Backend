@@ -64,10 +64,138 @@ router.put("/:deviceid", async (req, res) => {
     if (rateChartIds) device.rateChartIds = rateChartIds;
     if (effectiveDates) device.effectiveDates = effectiveDates;
     if (serverSettings) device.serverSettings = serverSettings;
-    if (weighingScaleSettings) {
-      device.weighingScaleSettings = weighingScaleSettings;
+    if (
+      weighingScaleSettings &&
+      typeof weighingScaleSettings === "object" &&
+      !Array.isArray(weighingScaleSettings)
+    ) {
+      const currentScaleSettings = device.weighingScaleSettings?.toObject
+        ? device.weighingScaleSettings.toObject()
+        : device.weighingScaleSettings || {};
+
+      device.weighingScaleSettings = {
+        baudRate:
+          weighingScaleSettings.baudRate !== undefined
+            ? weighingScaleSettings.baudRate
+            : (currentScaleSettings.baudRate ?? 2400),
+        dataBits:
+          weighingScaleSettings.dataBits !== undefined
+            ? weighingScaleSettings.dataBits
+            : (currentScaleSettings.dataBits ?? 8),
+        parityBit:
+          weighingScaleSettings.parityBit !== undefined
+            ? weighingScaleSettings.parityBit
+            : (currentScaleSettings.parityBit ?? "none"),
+        stopBit:
+          weighingScaleSettings.stopBit !== undefined
+            ? weighingScaleSettings.stopBit
+            : (currentScaleSettings.stopBit ?? 1),
+        autoTare:
+          weighingScaleSettings.autoTare !== undefined
+            ? weighingScaleSettings.autoTare
+            : (currentScaleSettings.autoTare ?? true),
+        tareCommand:
+          weighingScaleSettings.tareCommand !== undefined
+            ? weighingScaleSettings.tareCommand
+            : (currentScaleSettings.tareCommand ?? "T"),
+        accuracy:
+          weighingScaleSettings.accuracy !== undefined
+            ? weighingScaleSettings.accuracy
+            : (currentScaleSettings.accuracy ?? 100),
+        selectedScale:
+          weighingScaleSettings.selectedScale !== undefined
+            ? weighingScaleSettings.selectedScale
+            : (currentScaleSettings.selectedScale ?? ""),
+        autoConnect:
+          weighingScaleSettings.autoConnect !== undefined
+            ? weighingScaleSettings.autoConnect
+            : (currentScaleSettings.autoConnect ?? false),
+        comPort:
+          weighingScaleSettings.comPort !== undefined
+            ? weighingScaleSettings.comPort
+            : (currentScaleSettings.comPort ?? ""),
+        portIndex:
+          weighingScaleSettings.portIndex !== undefined
+            ? weighingScaleSettings.portIndex
+            : (currentScaleSettings.portIndex ?? null),
+        bluetoothServiceClassId:
+          weighingScaleSettings.bluetoothServiceClassId !== undefined
+            ? weighingScaleSettings.bluetoothServiceClassId
+            : (currentScaleSettings.bluetoothServiceClassId ?? ""),
+        vendorId:
+          weighingScaleSettings.vendorId !== undefined
+            ? weighingScaleSettings.vendorId
+            : (currentScaleSettings.vendorId ?? null),
+        productId:
+          weighingScaleSettings.productId !== undefined
+            ? weighingScaleSettings.productId
+            : (currentScaleSettings.productId ?? null),
+        portLabel:
+          weighingScaleSettings.portLabel !== undefined
+            ? weighingScaleSettings.portLabel
+            : (currentScaleSettings.portLabel ?? ""),
+      };
     }
-    if (analyzerSettings) device.analyzerSettings = analyzerSettings;
+    if (
+      analyzerSettings &&
+      typeof analyzerSettings === "object" &&
+      !Array.isArray(analyzerSettings)
+    ) {
+      const currentAnalyzerSettings = device.analyzerSettings?.toObject
+        ? device.analyzerSettings.toObject()
+        : device.analyzerSettings || {};
+
+      device.analyzerSettings = {
+        baudRate:
+          analyzerSettings.baudRate !== undefined
+            ? analyzerSettings.baudRate
+            : (currentAnalyzerSettings.baudRate ?? 9600),
+        dataBits:
+          analyzerSettings.dataBits !== undefined
+            ? analyzerSettings.dataBits
+            : (currentAnalyzerSettings.dataBits ?? 8),
+        parityBit:
+          analyzerSettings.parityBit !== undefined
+            ? analyzerSettings.parityBit
+            : (currentAnalyzerSettings.parityBit ?? "none"),
+        stopBit:
+          analyzerSettings.stopBit !== undefined
+            ? analyzerSettings.stopBit
+            : (currentAnalyzerSettings.stopBit ?? 1),
+        selectedAnalyzer:
+          analyzerSettings.selectedAnalyzer !== undefined
+            ? analyzerSettings.selectedAnalyzer
+            : (currentAnalyzerSettings.selectedAnalyzer ?? ""),
+        autoConnect:
+          analyzerSettings.autoConnect !== undefined
+            ? analyzerSettings.autoConnect
+            : (currentAnalyzerSettings.autoConnect ?? false),
+        comPort:
+          analyzerSettings.comPort !== undefined
+            ? analyzerSettings.comPort
+            : (currentAnalyzerSettings.comPort ?? ""),
+        portIndex:
+          analyzerSettings.portIndex !== undefined
+            ? analyzerSettings.portIndex
+            : (currentAnalyzerSettings.portIndex ?? null),
+        bluetoothServiceClassId:
+          analyzerSettings.bluetoothServiceClassId !== undefined
+            ? analyzerSettings.bluetoothServiceClassId
+            : (currentAnalyzerSettings.bluetoothServiceClassId ?? ""),
+        vendorId:
+          analyzerSettings.vendorId !== undefined
+            ? analyzerSettings.vendorId
+            : (currentAnalyzerSettings.vendorId ?? null),
+        productId:
+          analyzerSettings.productId !== undefined
+            ? analyzerSettings.productId
+            : (currentAnalyzerSettings.productId ?? null),
+        portLabel:
+          analyzerSettings.portLabel !== undefined
+            ? analyzerSettings.portLabel
+            : (currentAnalyzerSettings.portLabel ?? ""),
+      };
+    }
     if (
       bluetoothPrinterSettings &&
       typeof bluetoothPrinterSettings === "object" &&

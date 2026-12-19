@@ -23,28 +23,67 @@ const serverSettingsSchema = new mongoose.Schema(
   },
   { _id: false }
 );
+// const weighingScaleSettingsSchema = new mongoose.Schema(
+//   {
+//     baudRate: { type: Number, min: 1 },
+//     dataBits: { type: Number, enum: [7, 8] },
+//     parityBit: { type: String, enum: ["none", "even", "odd"] },
+//     stopBit: { type: Number, enum: [1, 1.5, 2] },
+//     autoTare: { type: Boolean },
+//     tareCommand: { type: String },
+//     accuracy: { type: Number, enum: [10, 100] },
+//     selectedScale: { type: String },
+//     autoConnect: { type: Boolean },
+//   },
+//   { _id: false }
+// );
 const weighingScaleSettingsSchema = new mongoose.Schema(
   {
-    baudRate: { type: Number, min: 1 },
-    dataBits: { type: Number, enum: [7, 8] },
-    parityBit: { type: String, enum: ["none", "even", "odd"] },
-    stopBit: { type: Number, enum: [1, 1.5, 2] },
-    autoTare: { type: Boolean },
-    tareCommand: { type: String },
-    accuracy: { type: Number, enum: [10, 100] },
-    selectedScale: { type: String },
-    autoConnect: { type: Boolean },
+    baudRate: { type: Number, default: 2400 },
+    dataBits: { type: Number, default: 8 },
+    parityBit: { type: String, default: "none" },
+    stopBit: { type: Number, default: 1 },
+    autoTare: { type: Boolean, default: true },
+    tareCommand: { type: String, default: "T" },
+    accuracy: { type: Number, default: 100 },
+    selectedScale: { type: String, default: "" },
+    autoConnect: { type: Boolean, default: false },
+    // New fields to add:
+    comPort: { type: String, default: "" },
+    portIndex: { type: Number, default: null },
+    bluetoothServiceClassId: { type: String, default: "" },
+    vendorId: { type: Number, default: null },
+    productId: { type: Number, default: null },
+    portLabel: { type: String, default: "" },
   },
   { _id: false }
 );
+// const analyzerSettingsSchema = new mongoose.Schema(
+//   {
+//     baudRate: { type: Number, min: 1 },
+//     dataBits: { type: Number, enum: [7, 8] },
+//     parityBit: { type: String, enum: ["none", "even", "odd"] },
+//     stopBit: { type: Number, enum: [1, 1.5, 2] },
+//     selectedAnalyzer: { type: String },
+//     autoConnect: { type: Boolean },
+//   },
+//   { _id: false }
+// );
 const analyzerSettingsSchema = new mongoose.Schema(
   {
-    baudRate: { type: Number, min: 1 },
-    dataBits: { type: Number, enum: [7, 8] },
-    parityBit: { type: String, enum: ["none", "even", "odd"] },
-    stopBit: { type: Number, enum: [1, 1.5, 2] },
-    selectedAnalyzer: { type: String },
-    autoConnect: { type: Boolean },
+    baudRate: { type: Number, default: 9600 },
+    dataBits: { type: Number, default: 8 },
+    parityBit: { type: String, default: "none" },
+    stopBit: { type: Number, default: 1 },
+    selectedAnalyzer: { type: String, default: "" },
+    autoConnect: { type: Boolean, default: false },
+    // New fields to add:
+    comPort: { type: String, default: "" },
+    portIndex: { type: Number, default: null },
+    bluetoothServiceClassId: { type: String, default: "" },
+    vendorId: { type: Number, default: null },
+    productId: { type: Number, default: null },
+    portLabel: { type: String, default: "" },
   },
   { _id: false }
 );
