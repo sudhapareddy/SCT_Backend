@@ -48,10 +48,31 @@ const analyzerSettingsSchema = new mongoose.Schema(
   },
   { _id: false }
 );
+// const bluetoothPrinterSettingsSchema = new mongoose.Schema(
+//   {
+//     autoConnect: { type: Boolean },
+//     selectedPrinter: { type: String },
+//   },
+//   { _id: false }
+// );
 const bluetoothPrinterSettingsSchema = new mongoose.Schema(
   {
-    autoConnect: { type: Boolean },
-    selectedPrinter: { type: String },
+    autoConnect: {
+      type: Boolean,
+      default: true,
+    },
+    selectedPrinter: {
+      type: String,
+      default: "",
+    },
+    printerDeviceId: {
+      type: String,
+      default: "",
+    },
+    serviceUuid: {
+      type: String,
+      default: "",
+    },
   },
   { _id: false }
 );

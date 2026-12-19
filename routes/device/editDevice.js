@@ -68,8 +68,33 @@ router.put("/:deviceid", async (req, res) => {
       device.weighingScaleSettings = weighingScaleSettings;
     }
     if (analyzerSettings) device.analyzerSettings = analyzerSettings;
-    if (bluetoothPrinterSettings) {
-      device.bluetoothPrinterSettings = bluetoothPrinterSettings;
+    if (
+      bluetoothPrinterSettings &&
+      typeof bluetoothPrinterSettings === "object" &&
+      !Array.isArray(bluetoothPrinterSettings)
+    ) {
+      const currentBluetoothSettings = device.bluetoothPrinterSettings?.toObject
+        ? device.bluetoothPrinterSettings.toObject()
+        : device.bluetoothPrinterSettings || {};
+
+      device.bluetoothPrinterSettings = {
+        autoConnect:
+          bluetoothPrinterSettings.autoConnect !== undefined
+            ? bluetoothPrinterSettings.autoConnect
+            : (currentBluetoothSettings.autoConnect ?? true),
+        selectedPrinter:
+          bluetoothPrinterSettings.selectedPrinter !== undefined
+            ? bluetoothPrinterSettings.selectedPrinter
+            : (currentBluetoothSettings.selectedPrinter ?? ""),
+        printerDeviceId:
+          bluetoothPrinterSettings.printerDeviceId !== undefined
+            ? bluetoothPrinterSettings.printerDeviceId
+            : (currentBluetoothSettings.printerDeviceId ?? ""),
+        serviceUuid:
+          bluetoothPrinterSettings.serviceUuid !== undefined
+            ? bluetoothPrinterSettings.serviceUuid
+            : (currentBluetoothSettings.serviceUuid ?? ""),
+      };
     }
 
     await device.save();
