@@ -100,6 +100,7 @@ router.post("/", async (req, res) => {
           selectedPrinter: bluetoothPrinterSettings.selectedPrinter,
           printerDeviceId: bluetoothPrinterSettings.printerDeviceId,
           serviceUuid: bluetoothPrinterSettings.serviceUuid,
+          receipt: bluetoothPrinterSettings.receipt,
           milkType: bluetoothPrinterSettings.milkType,
           fat: bluetoothPrinterSettings.fat,
           snf: bluetoothPrinterSettings.snf,

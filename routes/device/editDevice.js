@@ -222,6 +222,10 @@ router.put("/:deviceid", async (req, res) => {
           bluetoothPrinterSettings.serviceUuid !== undefined
             ? bluetoothPrinterSettings.serviceUuid
             : (currentBluetoothSettings.serviceUuid ?? ""),
+        receipt:
+          bluetoothPrinterSettings.receipt !== undefined
+            ? bluetoothPrinterSettings.receipt
+            : (currentBluetoothSettings.receipt ?? true),
         milkType:
           bluetoothPrinterSettings.milkType !== undefined
             ? bluetoothPrinterSettings.milkType
