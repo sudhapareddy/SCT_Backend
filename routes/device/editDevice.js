@@ -222,6 +222,46 @@ router.put("/:deviceid", async (req, res) => {
           bluetoothPrinterSettings.serviceUuid !== undefined
             ? bluetoothPrinterSettings.serviceUuid
             : (currentBluetoothSettings.serviceUuid ?? ""),
+        milkType:
+          bluetoothPrinterSettings.milkType !== undefined
+            ? bluetoothPrinterSettings.milkType
+            : (currentBluetoothSettings.milkType ?? true),
+        fat:
+          bluetoothPrinterSettings.fat !== undefined
+            ? bluetoothPrinterSettings.fat
+            : (currentBluetoothSettings.fat ?? true),
+        snf:
+          bluetoothPrinterSettings.snf !== undefined
+            ? bluetoothPrinterSettings.snf
+            : (currentBluetoothSettings.snf ?? true),
+        clr:
+          bluetoothPrinterSettings.clr !== undefined
+            ? bluetoothPrinterSettings.clr
+            : (currentBluetoothSettings.clr ?? true),
+        water:
+          bluetoothPrinterSettings.water !== undefined
+            ? bluetoothPrinterSettings.water
+            : (currentBluetoothSettings.water ?? true),
+        qty:
+          bluetoothPrinterSettings.qty !== undefined
+            ? bluetoothPrinterSettings.qty
+            : (currentBluetoothSettings.qty ?? true),
+        rate:
+          bluetoothPrinterSettings.rate !== undefined
+            ? bluetoothPrinterSettings.rate
+            : (currentBluetoothSettings.rate ?? true),
+        amount:
+          bluetoothPrinterSettings.amount !== undefined
+            ? bluetoothPrinterSettings.amount
+            : (currentBluetoothSettings.amount ?? true),
+        incentive:
+          bluetoothPrinterSettings.incentive !== undefined
+            ? bluetoothPrinterSettings.incentive
+            : (currentBluetoothSettings.incentive ?? true),
+        totalAmount:
+          bluetoothPrinterSettings.totalAmount !== undefined
+            ? bluetoothPrinterSettings.totalAmount
+            : (currentBluetoothSettings.totalAmount ?? true),
       };
     }
 

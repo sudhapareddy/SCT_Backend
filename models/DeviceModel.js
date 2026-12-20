@@ -112,6 +112,46 @@ const bluetoothPrinterSettingsSchema = new mongoose.Schema(
       type: String,
       default: "",
     },
+    milkType: {
+      type: Boolean,
+      default: true,
+    },
+    fat: {
+      type: Boolean,
+      default: true,
+    },
+    snf: {
+      type: Boolean,
+      default: true,
+    },
+    clr: {
+      type: Boolean,
+      default: true,
+    },
+    water: {
+      type: Boolean,
+      default: true,
+    },
+    qty: {
+      type: Boolean,
+      default: true,
+    },
+    rate: {
+      type: Boolean,
+      default: true,
+    },
+    amount: {
+      type: Boolean,
+      default: true,
+    },
+    incentive: {
+      type: Boolean,
+      default: true,
+    },
+    totalAmount: {
+      type: Boolean,
+      default: true,
+    },
   },
   { _id: false }
 );
